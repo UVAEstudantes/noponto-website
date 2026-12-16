@@ -4,6 +4,7 @@ import { MetroIcon } from "./ModalIcons";
 import { Gallery } from "./Gallery";
 import { HeroMedia } from "./HeroMedia";
 import { DownloadPanel, History } from "./Downloads";
+import { AtualizarCard, ehRotaAtualizar } from "./Atualizar";
 import { DownloadLink, Eyebrow } from "./ui";
 import { AnimatedHover } from "./AnimatedIcon";
 import notificationAnimation from "react-useanimations/lib/notification";
@@ -581,8 +582,22 @@ function Code() {
 export default function App() {
   const { releases, loading, error } = useReleases();
   const release = releases[0];
+  const [atualizarAberto, setAtualizarAberto] = useState(ehRotaAtualizar);
+  const fecharAtualizar = () => {
+    setAtualizarAberto(false);
+    // Volta para a raiz do site sem recarregar a pagina.
+    window.history.replaceState(null, "", import.meta.env.BASE_URL);
+  };
   return (
     <>
+      {atualizarAberto && (
+        <AtualizarCard
+          release={release}
+          loading={loading}
+          error={error}
+          aoFechar={fecharAtualizar}
+        />
+      )}
       <a className="skip-link" href="#conteudo">
         Pular para o conteúdo
       </a>
