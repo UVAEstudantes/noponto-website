@@ -22,6 +22,9 @@ import {
   BusFront,
   Heart,
   TrainFront,
+  TramFront,
+  Ship,
+  MapPinned,
   Radio,
   ChevronRight,
   Check,
@@ -201,8 +204,9 @@ function Hero({ release }: { release?: Release }) {
           Mais cidade no seu caminho.
         </p>
         <p className="hero-description">
-          Linhas, veículos, paradas e estimativas de chegada. O NoPonto aproxima
-          as informações que você precisa para se movimentar.
+          Ônibus, BRT, trem, metrô, VLT e barcas em um só lugar. Linhas,
+          paradas, estações, tarifas e estimativas de chegada para você se
+          movimentar pelo Rio.
         </p>
         <div className="actions">
           <DownloadLink release={release} />
@@ -283,30 +287,44 @@ function Modals() {
     [
       "01",
       "Ônibus",
-      "Itinerários, paradas, veículos e chegadas conforme os dados disponíveis.",
+      "Itinerários, paradas, veículos no mapa e estimativa de chegada em tempo real.",
       BusFront,
-      "Disponível",
+      "Tempo real",
     ],
     [
       "02",
       "BRT",
-      "Linhas e acompanhamento sujeitos à integração de cada fonte.",
+      "Linhas, estações, veículos e estimativa de chegada em tempo real.",
       Bus,
-      "Integração parcial",
+      "Tempo real",
     ],
     [
       "03",
       "Trem",
-      "Ramais, estações e dados operacionais. Posições podem ser inferidas.",
+      "Ramais, estações e grade de horários. A posição pode ser inferida, sem GPS contínuo.",
       TrainFront,
-      "Cobertura parcial",
+      "Grade e inferência",
     ],
     [
       "04",
       "Metrô",
-      "Parte da proposta multimodal. Integração operacional em evolução.",
+      "Linhas com as cores, estações, itinerário e tarifa. Tempo real ainda não.",
       MetroIcon,
-      "Em evolução",
+      "Sem tempo real",
+    ],
+    [
+      "05",
+      "VLT",
+      "Linhas, paradas, veículos no mapa, estimativa de chegada e Radar em tempo real.",
+      TramFront,
+      "Tempo real",
+    ],
+    [
+      "06",
+      "Barcas",
+      "Próximas saídas e objeto estimado pela grade programada, sem GPS. Inclui as linhas turísticas da Costa Verde.",
+      Ship,
+      "Grade programada",
     ],
   ] as const;
   return (
@@ -320,8 +338,8 @@ function Modals() {
             de um jeito só.
           </h2>
           <p>
-            Uma experiência que conecta diferentes transportes, respeitando o
-            que cada fonte consegue oferecer.
+            Seis modais em uma experiência só, respeitando o que cada fonte
+            consegue oferecer — grade nunca disfarçada de GPS.
           </p>
         </div>
         <div className="modal-grid">
@@ -339,7 +357,8 @@ function Modals() {
         </div>
         <p className="small muted coverage">
           Informações e estimativas dependem das fontes. Cobertura e atualização
-          variam entre os modais.
+          variam entre os modais: metrô ainda sem tempo real e barca pela grade
+          programada, sempre rotulada como estimativa.
         </p>
       </div>
     </section>
@@ -378,7 +397,7 @@ function Features() {
               Route,
               "02",
               "Sua linha. Seu sentido.",
-              "Consulte linhas e paradas, descubra as opções do seu caminho e salve suas favoritas.",
+              "Consulte linhas, paradas e estações dos seis modais, veja a tarifa e salve suas favoritas.",
             ],
             [
               Radio,
@@ -387,8 +406,14 @@ function Features() {
               "Veja as próximas aproximações na parada, com estimativas quando disponíveis.",
             ],
             [
-              Heart,
+              MapPinned,
               "04",
+              "O que tem perto da parada",
+              "Pontos de interesse perto das paradas e estações da linha: hospitais, universidades, terminais e mais, com busca e filtro por tipo.",
+            ],
+            [
+              Heart,
+              "05",
               "Um app com o seu ritmo",
               "Temas claro e escuro, perfil local e tutorial interativo para chegar junto desde o primeiro uso.",
             ],
@@ -433,7 +458,8 @@ function Radar() {
             Selecione as linhas de uma parada e escolha a antecedência dos
             avisos. O Radar acompanha as chegadas com notificações Android e
             recursos de voz, sem exigir que você fique olhando o mapa o tempo
-            todo.
+            todo. No deslocamento de todo dia, o Radar Programado arma o aviso
+            sozinho nos horários que você define.
           </p>
           <ul className="check-list">
             <li>

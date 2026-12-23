@@ -24,6 +24,8 @@ A API pública limita requisições por IP; apenas as 30 publicações consultad
 
 Links, textos editoriais e catálogo em `src/content.ts`; seções em `src/App.tsx`, galeria em `src/Gallery.tsx`, downloads/histórico em `src/Downloads.tsx`, elementos comuns em `src/ui.tsx`. Tema e animações em `src/style.css`. Serviço e hook de releases separados.
 
+Conteúdo atual: seis modais (ônibus, BRT, trem, metrô, VLT e barcas, incl. Costa Verde turística), POIs por linha/parada, Radar de Espera e Programado; frequência da linha em coleta/medição, sem anunciar como pronta. Metrô sem tempo real e barca por grade programada (estimativa sem GPS) devem continuar explícitos. Prints novos entram pelo catálogo em `src/content.ts` (instruções comentadas lá).
+
 As capturas 001–012 e a marca são assets do projeto NoPonto / UVAEstudantes, copiados de `.github/imgs/` e conferidos visualmente com o README atual e código mobile. Originais preservados em `public/images`; WebP usados na página. `node optimize.mjs` regenera os WebP e imagem social, usando sharp apenas no desenvolvimento. Não substituir por capturas antigas. Atualize alt e legendas no catálogo. 006 (estatísticas) e 009 (Rotinas) são demonstrações, nunca dados reais. Telas 011 e 012 são notificações Android.
 
 ## Recomendações para próximas releases (sem alterar as existentes)

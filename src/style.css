@@ -453,7 +453,7 @@ nav > .button {
 }
 .modal-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   margin-top: 50px;
   border-top: 1px solid #cccec2;
   border-bottom: 1px solid #cccec2;
@@ -465,8 +465,11 @@ nav > .button {
 .modal-grid article:first-child {
   padding-left: 0;
 }
-.modal-grid article:last-child {
-  border: 0;
+.modal-grid article:nth-child(3n) {
+  border-right: 0;
+}
+.modal-grid article:nth-child(-n + 3) {
+  border-bottom: 1px solid #cccec2;
 }
 .modal-top {
   display: flex;
@@ -1561,7 +1564,7 @@ nav > .button {
   .modal-grid article:nth-child(odd) {
     border-right: 1px solid #cccec2;
   }
-  .modal-grid article:nth-child(-n + 2) {
+  .modal-grid article:nth-child(-n + 4) {
     border-bottom: 1px solid #cccec2;
   }
   .modal-grid p {
