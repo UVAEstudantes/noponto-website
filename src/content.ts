@@ -14,7 +14,7 @@ export const screenshots = [
   [
     "004",
     "A cidade no mapa",
-    "Veículos, paradas e itinerários em uma só visão.",
+    "Seis modais, paradas e itinerários em uma só visão.",
   ],
   [
     "001",
@@ -52,6 +52,12 @@ export const screenshots = [
   ["011", "Radar no bolso", "Notificação compacta no Android."],
   ["012", "A espera em detalhes", "Notificação expandida e ações rápidas."],
 ] as const;
+// PRINTS NOVOS: quando houver capturas atuais (seis modais, POIs na linha,
+// barca estimada), salvar em public/images como 013/014/015 (.jpeg + .webp
+// via `node optimize.mjs`) e acrescentar aqui, ex.:
+// ["013", "Seis modais no mapa", "Ônibus, BRT, trem, metrô, VLT e barcas."],
+// ["014", "Perto da parada", "Pontos de interesse na tela da linha."],
+// ["015", "Barca pela grade", "Objeto estimado, sem GPS, rotulado como estimativa."],
 export const future = [
   [
     "Mais acessibilidade",
@@ -60,6 +66,10 @@ export const future = [
   [
     "Uma cidade que colabora",
     "Estudar informações da comunidade sobre linhas, paradas e estações, com cuidado na validação dos relatos.",
+  ],
+  [
+    "Frequência da linha",
+    "Estamos coletando e medindo de quanto em quanto tempo cada linha realmente passa. O card está em teste e só sai quando a amostra estiver consistente.",
   ],
   [
     "Mais caminhos possíveis",
