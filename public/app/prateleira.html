@@ -53,7 +53,7 @@
 <body>
 <header>
   <h1>Prateleira de imagens do NoPonto</h1>
-  <p>Imagens que o app baixa daqui, no padrão geométrico do catálogo v7:
+  <p>Imagens que o app baixa daqui, no padrão geométrico do catálogo <span id="versao-catalogo">atual</span>:
      canvas quadrado de <strong>768×768</strong>, centro em <strong>384,384</strong> e
      circunferência do meio com <strong>450px de diâmetro</strong> (raio 225) — a mesma
      abertura nas molduras de perfil e de conquista e o mesmo disco redondo do
@@ -101,6 +101,9 @@ botao.addEventListener("click", () => {
 fetch("catalogo.json", { cache: "no-store" })
   .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
   .then((catalogo) => {
+    if (catalogo.versaoCatalogo != null) {
+      document.getElementById("versao-catalogo").textContent = "v" + catalogo.versaoCatalogo;
+    }
     const main = document.getElementById("conteudo");
     main.innerHTML = "";
     for (const [tipo, titulo, descricao] of SECOES) {
