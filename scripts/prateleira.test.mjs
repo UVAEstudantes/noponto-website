@@ -12,7 +12,7 @@ const raiz = join(process.cwd(), "public", "app");
 const catalogo = JSON.parse(readFileSync(join(raiz, "catalogo.json"), "utf8"));
 
 describe("prateleira de imagens do app", () => {
-  it("catalogo valido, com arquivo existente para cada item", () => {
+  it("catalogo valido, com imagem valida para cada item", () => {
     const erros = validarCatalogo(catalogo, (link) => {
       const caminho = join(raiz, link);
       return existsSync(caminho) ? readFileSync(caminho) : null;
@@ -27,11 +27,11 @@ describe("prateleira de imagens do app", () => {
     }
   });
 
-  it("molduras de perfil cobrem os niveis 1 a 8", () => {
+  it("molduras de perfil cobrem os niveis 1 a 8, duas por nivel (A/B)", () => {
     const niveis = catalogo.itens
       .filter((item) => item.tipo === "moldura-perfil" && item.ativo)
       .map((item) => item.nivel)
       .sort((a, b) => a - b);
-    expect(niveis).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+    expect(niveis).toEqual([1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8]);
   });
 });

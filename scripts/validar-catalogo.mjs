@@ -6,7 +6,7 @@
 //
 // Regras que o app espera:
 // - codigo unico, estavel (e a chave do cache no aparelho; nao renomear);
-// - tipo igual a pasta do link; link relativo dentro de assets/<tipo>/;
+// - link relativo em assets/<tipo>/ ou data URI WebP (catalogo v2);
 // - versao inteira >= 1: trocou o arquivo, suba a versao, senao o app
 //   continua com a copia em cache e o Pages pode servir a antiga;
 // - ativo=false tira o item da prateleira sem apagar o arquivo;
@@ -45,14 +45,14 @@ export function validarCatalogo(catalogo, lerArquivo) {
     if (!Number.isInteger(item.versao) || item.versao < 1) falha("versao precisa ser inteiro >= 1");
     if (typeof item.ativo !== "boolean") falha("ativo precisa ser true/false");
     if (!(item.formato in FORMATOS)) falha(`formato invalido: ${item.formato}`);
-    const esperado = `assets/${item.tipo}/`;
-    if (typeof item.link !== "string" || !item.link.startsWith(esperado)) {
-      falha(`link precisa comecar com ${esperado}`);
+    const esperado = `assets/${item.tipo}/`;     const ehDataUriWebp =       typeof item.link === "string" && item.link.startsWith("data:image/webp;base64,");
+    if (typeof item.link !== "string" || (!item.link.startsWith(esperado) && !ehDataUriWebp)) {
+      falha(`link precisa comecar com ${esperado} ou ser data URI WebP`);
       continue;
     }
-    if (item.link.includes("..") || item.link.includes("://")) falha("link precisa ser relativo, sem ..");
-    if (!item.link.endsWith(FORMATOS[item.formato] ?? "")) falha("extensao do link nao bate com o formato");
-    const conteudo = lerArquivo(item.link);
+    if (!ehDataUriWebp && (item.link.includes("..") || item.link.includes("://"))) falha("link precisa ser relativo, sem ..");
+    if (ehDataUriWebp ? item.formato !== "webp" : !item.link.endsWith(FORMATOS[item.formato] ?? "")) falha("extensao do link nao bate com o formato");
+    const conteudo = ehDataUriWebp ? Buffer.from(item.link.slice(23), "base64") : lerArquivo(item.link);
     if (conteudo === null) { falha(`arquivo nao existe: ${item.link}`); continue; }
     if (conteudo.length === 0) falha("arquivo vazio");
     if (conteudo.length > 2 * 1024 * 1024) falha("arquivo acima de 2 MB; otimize antes de subir");
