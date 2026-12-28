@@ -51,7 +51,7 @@ export function validarCatalogo(catalogo, lerArquivo) {
       continue;
     }
     if (!ehDataUriWebp && (item.link.includes("..") || item.link.includes("://"))) falha("link precisa ser relativo, sem ..");
-    if (!item.link.endsWith(FORMATOS[item.formato] ?? "")) falha("extensao do link nao bate com o formato");
+    if (ehDataUriWebp ? item.formato !== "webp" : !item.link.endsWith(FORMATOS[item.formato] ?? "")) falha("extensao do link nao bate com o formato");
     const conteudo = ehDataUriWebp ? Buffer.from(item.link.slice(23), "base64") : lerArquivo(item.link);
     if (conteudo === null) { falha(`arquivo nao existe: ${item.link}`); continue; }
     if (conteudo.length === 0) falha("arquivo vazio");
