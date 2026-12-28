@@ -5,7 +5,7 @@
 // entao catalogo quebrado nao publica.
 //
 // Regras que o app espera:
-// - codigo unico, estavel (e a chave do cache no aparelho; nao renomear);
+// - codigo unico, estavel (chave do cache; nao renomear; camelCase ok);
 // - link relativo em assets/<tipo>/ ou data URI WebP (catalogo v2);
 // - versao inteira >= 1: trocou o arquivo, suba a versao, senao o app
 //   continua com a copia em cache e o Pages pode servir a antiga;
