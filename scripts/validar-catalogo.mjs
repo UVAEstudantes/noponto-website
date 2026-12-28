@@ -15,7 +15,53 @@ import { readFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const TIPOS = ["avatar", "banner", "moldura-perfil", "moldura-conquista", "insignia"];
+export const TIPOS = ["avatar", "banner", "moldura-perfil", "moldura-conquista", "insignia", "fundo-card"];
+
+// Padrao geometrico do catalogo v6 (ver public/app/README.md):
+// canvas quadrado 768x768, centro 384,384, circunferencia do meio
+// com 450px de diametro (abertura das duas molduras e disco do
+// avatar/insignia), banner com disco de 708px e fundo do card de
+// compartilhar perfil opaco de 1620x1080 (3:2).
+export const GEOMETRIA = {
+  canvasQuadrado: [768, 768],
+  centro: [384, 384],
+  diametroMeio: 450,
+  raioMeio: 225,
+  diametroBanner: 708,
+  canvasFundoCard: [1620, 1080],
+};
+const DIMENSOES = {
+  avatar: GEOMETRIA.canvasQuadrado,
+  banner: GEOMETRIA.canvasQuadrado,
+  "moldura-perfil": GEOMETRIA.canvasQuadrado,
+  "moldura-conquista": GEOMETRIA.canvasQuadrado,
+  insignia: GEOMETRIA.canvasQuadrado,
+  "fundo-card": GEOMETRIA.canvasFundoCard,
+};
+
+// Le largura/altura do cabecalho WebP (VP8, VP8L ou VP8X) sem
+// dependencia, para conferir que o arquivo bate com o catalogo.
+export function dimensoesWebp(conteudo) {
+  if (conteudo.length < 30) return null;
+  const tipo = conteudo.subarray(12, 16).toString("ascii");
+  if (tipo === "VP8X") {
+    return [
+      conteudo.readUIntLE(24, 3) + 1,
+      conteudo.readUIntLE(27, 3) + 1,
+    ];
+  }
+  if (tipo === "VP8L") {
+    const bits = conteudo.readUInt32LE(21);
+    return [(bits & 0x3fff) + 1, ((bits >> 14) & 0x3fff) + 1];
+  }
+  if (tipo === "VP8 ") {
+    return [
+      conteudo.readUInt16LE(26) & 0x3fff,
+      conteudo.readUInt16LE(28) & 0x3fff,
+    ];
+  }
+  return null;
+}
 const FORMATOS = { svg: ".svg", png: ".png", webp: ".webp" };
 
 export function validarCatalogo(catalogo, lerArquivo) {
@@ -70,6 +116,45 @@ export function validarCatalogo(catalogo, lerArquivo) {
         !(conteudo.subarray(0, 4).toString("ascii") === "RIFF" &&
           conteudo.subarray(8, 12).toString("ascii") === "WEBP")) {
       falha("arquivo .webp sem assinatura WebP");
+    }
+    // Geometria fixa por tipo: tamanho declarado, tamanho real do
+    // arquivo e fundo (transparente; so o fundo-card e opaco).
+    const dimensaoEsperada = DIMENSOES[item.tipo];
+    if (dimensaoEsperada &&
+        (item.largura !== dimensaoEsperada[0] || item.altura !== dimensaoEsperada[1])) {
+      falha(`dimensao precisa ser ${dimensaoEsperada[0]}x${dimensaoEsperada[1]} para ${item.tipo}`);
+    }
+    if (item.formato === "webp") {
+      const real = dimensoesWebp(conteudo);
+      if (!real) falha("cabecalho WebP ilegivel");
+      else if (real[0] !== item.largura || real[1] !== item.altura) {
+        falha(`arquivo WebP e ${real[0]}x${real[1]}, catalogo diz ${item.largura}x${item.altura}`);
+      }
+    }
+    const fundoEsperado = item.tipo === "fundo-card" ? "opaco" : "transparente";
+    if (item.fundo !== fundoEsperado) falha(`fundo precisa ser ${fundoEsperado} para ${item.tipo}`);
+    const geo = item.geometria;
+    if (!geo || typeof geo !== "object") {
+      falha("geometria ausente");
+    } else if (item.tipo === "fundo-card") {
+      if (JSON.stringify(geo.canvas) !== JSON.stringify(GEOMETRIA.canvasFundoCard)) {
+        falha("geometria.canvas do fundo-card precisa ser [1620,1080]");
+      }
+    } else {
+      if (JSON.stringify(geo.canvas) !== JSON.stringify(GEOMETRIA.canvasQuadrado)) {
+        falha("geometria.canvas precisa ser [768,768]");
+      }
+      if (JSON.stringify(geo.centro) !== JSON.stringify(GEOMETRIA.centro)) {
+        falha("geometria.centro precisa ser [384,384]");
+      }
+      const diametro = item.tipo === "banner" ? geo.diametroDisco
+        : item.tipo.startsWith("moldura") ? geo.diametroAbertura
+        : geo.diametroDisco;
+      const diametroEsperado = item.tipo === "banner"
+        ? GEOMETRIA.diametroBanner : GEOMETRIA.diametroMeio;
+      if (diametro !== diametroEsperado) {
+        falha(`diametro do meio precisa ser ${diametroEsperado} para ${item.tipo}`);
+      }
     }
   }
   return erros;
