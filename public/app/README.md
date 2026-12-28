@@ -8,7 +8,7 @@ sem gerar APK novo.
 - Catálogo: https://uvaestudantes.github.io/noponto-website/app/catalogo.json
 - Prateleira visual (claro/escuro): https://uvaestudantes.github.io/noponto-website/app/prateleira.html
 
-## Padrão geométrico (catálogo v6)
+## Padrão geométrico (catálogo v7)
 
 Tamanho fixo para tudo que é quadrado, para o encaixe não depender de
 conta no app:
