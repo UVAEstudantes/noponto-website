@@ -23,7 +23,7 @@
   .item { background:var(--card); border:1px solid var(--borda); border-radius:18px; padding:16px; }
   .item.inativo { opacity:.45; }
   .palco { position:relative; display:flex; align-items:center; justify-content:center; min-height:150px; }
-  .palco img { max-width:100%; max-height:190px; display:block; }
+  .palco img { max-width:100%; max-height:190px; display:block; position:relative; } .palco img.redonda { border-radius:50%; aspect-ratio:1; object-fit:cover; }
   .grade.larga .palco img { max-height:none; width:100%; }
   /* Circulo atras da moldura: prova que o centro e transparente. */
   .avatar-exemplo { position:absolute; width:88px; height:88px; border-radius:50%;
@@ -51,7 +51,7 @@
 <main id="conteudo"><p id="estado">Carregando catálogo…</p></main>
 <script>
 const SECOES = [
-  ["avatar", "Avatares", "Pin com o modal, fundo transparente fora do pin."],
+  ["avatar", "Avatares", "Avatares reais aprovados do perfil."],
   ["banner", "Banners", "Arte larga do perfil, cantos transparentes."],
   ["moldura-perfil", "Molduras de perfil", "Centro transparente: o avatar entra atrás, a moldura por cima."],
   ["moldura-conquista", "Molduras de conquista", "Centro transparente para a insígnia, ponta de pin embaixo."],
@@ -84,8 +84,8 @@ fetch("catalogo.json", { cache: "no-store" })
           palco.appendChild(exemplo);
         }
         const img = document.createElement("img");
-        img.src = item.link + "?v=" + item.versao;
-        img.alt = item.nome; img.loading = "lazy";
+        img.src = item.link.startsWith("data:") ? item.link : item.link + "?v=" + item.versao;
+        img.alt = item.nome; if (tipo==="avatar"||tipo==="banner") img.className="redonda"; img.loading = "lazy";
         palco.appendChild(img); card.appendChild(palco);
         const nome = document.createElement("div"); nome.className = "nome"; nome.textContent = item.nome;
         const meta = document.createElement("div"); meta.className = "meta";
