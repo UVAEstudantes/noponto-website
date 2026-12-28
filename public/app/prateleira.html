@@ -11,38 +11,57 @@
   body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--fundo); color:var(--texto); }
   header { padding:28px 20px 8px; max-width:1180px; margin:auto; }
   h1 { margin:0 0 6px; font-size:28px; }
-  header p { margin:0; color:var(--suave); max-width:720px; line-height:1.5; }
-  .acoes { display:flex; gap:10px; flex-wrap:wrap; margin:18px 0 4px; }
+  header p { margin:0; color:var(--suave); max-width:780px; line-height:1.5; }
+  .acoes, .filtros { display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 4px; }
   button, .acoes a { border:1px solid var(--borda); background:var(--card); color:var(--texto);
     border-radius:999px; padding:9px 16px; font:inherit; font-size:14px; cursor:pointer; text-decoration:none; }
+  .filtros button[aria-pressed="true"] { background:#ffc400; color:#10222f; border-color:#ffc400; font-weight:700; }
   main { max-width:1180px; margin:auto; padding:10px 20px 48px; }
   h2 { margin:34px 0 4px; font-size:20px; }
-  .descricao { color:var(--suave); margin:0 0 14px; font-size:14px; }
-  .grade { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(170px,100%),1fr)); gap:14px; } .filtros{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}.filtros button[aria-pressed="true"]{background:#ffc400;color:#10222f;border-color:#ffc400;font-weight:700}@media(max-width:560px){header,main{padding-left:14px;padding-right:14px}h1{font-size:24px}.grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.item{padding:10px}.palco{min-height:110px}.palco img{max-height:140px}.avatar-exemplo{width:64px;height:64px}}
-  .grade.larga { grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); }
-  .item { background:var(--card); border:1px solid var(--borda); border-radius:18px; padding:16px; }
+  .descricao { color:var(--suave); margin:0 0 14px; font-size:14px; line-height:1.5; }
+  .grade { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr)); gap:14px; }
+  .grade.larga { grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr)); }
+  .item { background:var(--card); border:1px solid var(--borda); border-radius:18px; padding:16px; min-width:0; }
   .item.inativo { opacity:.45; }
-  .palco { position:relative; display:flex; align-items:center; justify-content:center; min-height:150px; }
-  .palco img { max-width:100%; max-height:190px; display:block; position:relative; } .palco img.redonda { border-radius:50%; aspect-ratio:1; object-fit:cover; }
-  .grade.larga .palco img { max-height:none; width:100%; }
-  /* Circulo atras da moldura: prova que o centro e transparente. */
-  .avatar-exemplo { position:absolute; width:88px; height:88px; border-radius:50%;
-    background:linear-gradient(135deg,#9db4c2,#5b6b76); display:flex; align-items:center;
-    justify-content:center; color:#fff; font-weight:800; font-size:26px; }
+  /* Palco quadrado de tamanho fixo: a imagem ocupa a caixa inteira,
+     sem recorte. O disco do avatar/insignia e a abertura da moldura
+     tem o mesmo diametro (450 de 768 = 58,59375% da caixa). */
+  .palco { position:relative; aspect-ratio:1; }
+  .palco.largo { aspect-ratio:3/2; }
+  .palco img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; display:block; }
+  .palco.largo img { object-fit:cover; border-radius:12px; }
+  /* Disco atras da moldura, no diametro exato da abertura:
+     prova o encaixe sem vazar fundo. */
+  .disco-exemplo { position:absolute; left:50%; top:50%; width:58.59375%; aspect-ratio:1;
+    transform:translate(-50%,-50%); border-radius:50%;
+    background:linear-gradient(135deg,#f5b301,#14634c); display:flex; align-items:center;
+    justify-content:center; color:#fff; font-weight:800; font-size:clamp(18px,4vw,30px); }
   .nome { font-weight:700; margin-top:12px; }
   .meta { color:var(--suave); font-size:12.5px; line-height:1.55; margin-top:3px; word-break:break-all; }
   .meta code { color:var(--acento); }
   #estado { color:var(--suave); padding:20px; }
+  @media (max-width:560px) {
+    header, main { padding-left:14px; padding-right:14px; }
+    h1 { font-size:24px; }
+    .grade { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .grade.larga { grid-template-columns:minmax(0,1fr); }
+    .item { padding:10px; }
+    .filtros button, .acoes button, .acoes a { padding:8px 12px; font-size:13px; }
+  }
 </style>
 </head>
 <body>
 <header>
   <h1>Prateleira de imagens do NoPonto</h1>
-  <p>Teste organizado das imagens que o app baixa daqui: avatares, banners, molduras de perfil,
-     molduras de conquista e insígnias. Editar um arquivo e subir a <strong>versão</strong> do item no
-     <code>catalogo.json</code> troca a arte no app, sem APK novo. Fundo transparente em tudo:
-     confira no claro e no escuro.</p>
-  <nav class="filtros" id="filtros" aria-label="Filtrar por tipo"></nav><div class="acoes">
+  <p>Imagens que o app baixa daqui, no padrão geométrico do catálogo v6:
+     canvas quadrado de <strong>768×768</strong>, centro em <strong>384,384</strong> e
+     circunferência do meio com <strong>450px de diâmetro</strong> (raio 225) — a mesma
+     abertura nas molduras de perfil e de conquista e o mesmo disco redondo do
+     avatar e da insígnia. Desenhando avatar/insígnia e moldura na mesma caixa,
+     o encaixe é exato e nenhum fundo vaza. Fundos do card de compartilhar
+     perfil têm <strong>1620×1080</strong> (3:2). Confira no claro e no escuro.</p>
+  <nav class="filtros" id="filtros" aria-label="Filtrar por tipo"></nav>
+  <div class="acoes">
     <button id="tema" type="button">Ver no escuro</button>
     <a href="catalogo.json">catalogo.json</a>
     <a href="README.md">Como editar</a>
@@ -51,14 +70,29 @@
 <main id="conteudo"><p id="estado">Carregando catálogo…</p></main>
 <script>
 const SECOES = [
-  ["avatar", "Avatares", "Avatares reais aprovados do perfil."],
-  ["banner", "Banners", "Arte larga do perfil, cantos transparentes."],
-  ["moldura-perfil", "Molduras de perfil", "Centro transparente: o avatar entra atrás, a moldura por cima."],
-  ["moldura-conquista", "Molduras de conquista", "Centro transparente para a insígnia, ponta de pin embaixo."],
-  ["insignia", "Insígnias", "Pin completo da conquista."],
+  ["avatar", "Avatares", "Disco redondo de 450px no centro do canvas 768×768, fundo transparente fora do disco."],
+  ["banner", "Banners", "Disco de 708px no centro do canvas 768×768, cantos transparentes."],
+  ["moldura-perfil", "Molduras de perfil", "Abertura circular de 450px no centro (384,384), transparente. O disco atrás tem o mesmo diâmetro: é o encaixe do avatar."],
+  ["moldura-conquista", "Molduras de conquista", "Mesma abertura de 450px no centro (384,384) das molduras de perfil. O disco atrás é o encaixe da insígnia."],
+  ["insignia", "Insígnias", "Disco redondo de 450px no centro do canvas 768×768, fundo transparente fora do disco."],
+  ["fundo-card", "Fundos do card de compartilhar perfil", "Fundo opaco de 1620×1080 (3:2), um por estilo do card: Mapa escuro, Rio claro, Clássico, Ônibus à noite, Medalha e Rota pelo Rio."],
 ];
-const filtros=document.getElementById("filtros");let filtro="todos";
-for(const [tipo,titulo] of [["todos","Todos"],...SECOES.map(s=>[s[0],s[1]])]){const b=document.createElement("button");b.type="button";b.textContent=titulo;b.dataset.tipo=tipo;b.setAttribute("aria-pressed",tipo==="todos");b.onclick=()=>{filtro=tipo;document.querySelectorAll("#filtros button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.tipo===tipo));document.querySelectorAll("[data-secao]").forEach(x=>x.hidden=filtro!=="todos"&&x.dataset.secao!==filtro)};filtros.appendChild(b)}
+const filtros = document.getElementById("filtros");
+let filtro = "todos";
+for (const [tipo, titulo] of [["todos", "Todos"], ...SECOES.map((s) => [s[0], s[1]])]) {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = titulo; b.dataset.tipo = tipo;
+  b.setAttribute("aria-pressed", String(tipo === "todos"));
+  b.onclick = () => {
+    filtro = tipo;
+    document.querySelectorAll("#filtros button").forEach((x) =>
+      x.setAttribute("aria-pressed", String(x.dataset.tipo === tipo)));
+    document.querySelectorAll("[data-secao]").forEach((x) => {
+      x.hidden = filtro !== "todos" && x.dataset.secao !== filtro;
+    });
+  };
+  filtros.appendChild(b);
+}
 const botao = document.getElementById("tema");
 botao.addEventListener("click", () => {
   const escuro = document.body.classList.toggle("escuro");
@@ -72,34 +106,41 @@ fetch("catalogo.json", { cache: "no-store" })
     for (const [tipo, titulo, descricao] of SECOES) {
       const itens = catalogo.itens.filter((i) => i.tipo === tipo);
       if (!itens.length) continue;
-      const secao=document.createElement("section");secao.dataset.secao=tipo;main.appendChild(secao);const h = document.createElement("h2"); h.textContent = titulo; secao.appendChild(h);
-      const p = document.createElement("p"); p.className = "descricao"; p.textContent = descricao; secao.appendChild(p);
+      const secao = document.createElement("section");
+      secao.dataset.secao = tipo;
+      const h = document.createElement("h2"); h.textContent = titulo;
+      const p = document.createElement("p"); p.className = "descricao"; p.textContent = descricao;
       const grade = document.createElement("div");
-      grade.className = "grade" + (tipo === "banner" ? " larga" : "");
+      grade.className = "grade" + (tipo === "fundo-card" ? " larga" : "");
       for (const item of itens) {
         const card = document.createElement("article");
         card.className = "item" + (item.ativo ? "" : " inativo");
-        const palco = document.createElement("div"); palco.className = "palco";
+        const palco = document.createElement("div");
+        palco.className = "palco" + (tipo === "fundo-card" ? " largo" : "");
         if (tipo.startsWith("moldura")) {
-          const exemplo = document.createElement("div");
-          exemplo.className = "avatar-exemplo"; exemplo.textContent = "NP";
-          palco.appendChild(exemplo);
+          const disco = document.createElement("div");
+          disco.className = "disco-exemplo"; disco.textContent = "NP";
+          palco.appendChild(disco);
         }
         const img = document.createElement("img");
         img.src = item.link.startsWith("data:") ? item.link : item.link + "?v=" + item.versao;
-        img.alt = item.nome; if (tipo==="avatar"||tipo==="banner") img.className="redonda"; img.loading = "lazy";
-        palco.appendChild(img); card.appendChild(palco);
-        const nome = document.createElement("div"); nome.className = "nome"; nome.textContent = item.nome;
-        const meta = document.createElement("div"); meta.className = "meta";
-        meta.innerHTML = "<code></code><br>nivel · colecao · versao · estado";
-        meta.querySelector("code").textContent = item.codigo;
-        meta.childNodes[2].textContent =
+        img.alt = item.nome; img.loading = "lazy";
+        palco.appendChild(img);
+        const nome = document.createElement("div");
+        nome.className = "nome"; nome.textContent = item.nome;
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        const codigo = document.createElement("code");
+        codigo.textContent = item.codigo;
+        meta.append(codigo, document.createElement("br"),
           "nível " + item.nivel + " · coleção " + item.colecao +
-          " · versão " + item.versao + " · " + (item.ativo ? "ativo" : "inativo");
-        card.appendChild(nome); card.appendChild(meta);
+          " · versão " + item.versao + " · " + (item.ativo ? "ativo" : "inativo") +
+          " · " + item.largura + "×" + item.altura);
+        card.append(palco, nome, meta);
         grade.appendChild(card);
       }
-      secao.appendChild(grade);
+      secao.append(h, p, grade);
+      main.appendChild(secao);
     }
   })
   .catch((erro) => {
