@@ -28,6 +28,10 @@ Conteúdo atual: seis modais (ônibus, BRT, trem, metrô, VLT e barcas, incl. Co
 
 As capturas 001–012 e a marca são assets do projeto NoPonto / UVAEstudantes, copiados de `.github/imgs/` e conferidos visualmente com o README atual e código mobile. Originais preservados em `public/images`; WebP usados na página. `node optimize.mjs` regenera os WebP e imagem social, usando sharp apenas no desenvolvimento. Não substituir por capturas antigas. Atualize alt e legendas no catálogo. 006 (estatísticas) e 009 (Rotinas) são demonstrações, nunca dados reais. Telas 011 e 012 são notificações Android.
 
+## Prateleira de imagens do app
+
+`public/app/` serve as imagens que o aplicativo baixa fora do APK (avatares, banners, molduras de perfil e de conquista e insígnias), com catálogo em `public/app/catalogo.json` e página de conferência em `public/app/prateleira.html`. Editar arte e catálogo aqui troca a imagem no app sem APK novo; o passo a passo e as regras (fundo transparente, subir a `versao` do item, validador) estão em `public/app/README.md`. Conferência local: `npm run validar:catalogo`.
+
 ## Recomendações para próximas releases (sem alterar as existentes)
 
 - Tag: `v5.4.0-beta`.

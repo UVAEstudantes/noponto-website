@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Insígnia Estrela da rota">
+<title>Insígnia Estrela da rota</title>
+<defs><linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F59E0B"/><stop offset="1" stop-color="#B45309"/></linearGradient><linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123B5C"/><stop offset="1" stop-color="#0A2438"/></linearGradient></defs>
+<path d="M256 492 C256 492 84 330 84 196 a172 172 0 1 1 344 0 C428 330 256 492 256 492 Z" fill="url(#p)"/>
+<circle cx="256" cy="196" r="128" fill="url(#d)"/>
+<circle cx="256" cy="196" r="112" fill="none" stroke="#FFFFFF" stroke-opacity=".4" stroke-width="5" stroke-dasharray="3 14" stroke-linecap="round"/>
+<g transform="translate(256 200) scale(.8)"><polygon points="0,-104 26,-36 99,-32 42,14 61,84 0,44 -61,84 -42,14 -99,-32 -26,-36" fill="#FFC400" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/></g>
+<ellipse cx="196" cy="104" rx="72" ry="34" fill="#FFFFFF" opacity=".26" transform="rotate(-24 196 104)"/>
+</svg>

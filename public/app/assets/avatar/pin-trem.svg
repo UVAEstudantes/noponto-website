@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Avatar Trem">
+<title>Avatar Trem</title>
+<defs><linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60A5FA"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient><linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123B5C"/><stop offset="1" stop-color="#0A2438"/></linearGradient></defs>
+<path d="M256 492 C256 492 84 330 84 196 a172 172 0 1 1 344 0 C428 330 256 492 256 492 Z" fill="url(#p)"/>
+<path d="M256 492 C256 492 84 330 84 196 a172 172 0 1 1 344 0 C428 330 256 492 256 492 Z" fill="none" stroke="#0A2438" stroke-opacity=".18" stroke-width="6"/>
+<circle cx="256" cy="196" r="128" fill="url(#d)"/>
+<circle cx="256" cy="196" r="128" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="5"/>
+<g transform="translate(256 200) scale(.82)"><rect x="-72" y="-92" width="144" height="158" rx="34" fill="none" stroke="#FFFFFF" stroke-width="15"/><rect x="-52" y="-72" width="104" height="52" rx="12" fill="#FFFFFF"/><circle cx="-36" cy="30" r="12" fill="#FFC400"/><circle cx="36" cy="30" r="12" fill="#FFC400"/><path d="M-46 66 L-72 104 M46 66 L72 104 M-84 104 H84" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round"/></g>
+<ellipse cx="196" cy="104" rx="72" ry="34" fill="#FFFFFF" opacity=".28" transform="rotate(-24 196 104)"/>
+</svg>
