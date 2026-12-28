@@ -18,7 +18,7 @@
   main { max-width:1180px; margin:auto; padding:10px 20px 48px; }
   h2 { margin:34px 0 4px; font-size:20px; }
   .descricao { color:var(--suave); margin:0 0 14px; font-size:14px; }
-  .grade { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:14px; }
+  .grade { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(170px,100%),1fr)); gap:14px; } .filtros{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}.filtros button[aria-pressed="true"]{background:#ffc400;color:#10222f;border-color:#ffc400;font-weight:700}@media(max-width:560px){header,main{padding-left:14px;padding-right:14px}h1{font-size:24px}.grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.item{padding:10px}.palco{min-height:110px}.palco img{max-height:140px}.avatar-exemplo{width:64px;height:64px}}
   .grade.larga { grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); }
   .item { background:var(--card); border:1px solid var(--borda); border-radius:18px; padding:16px; }
   .item.inativo { opacity:.45; }
@@ -42,7 +42,7 @@
      molduras de conquista e insígnias. Editar um arquivo e subir a <strong>versão</strong> do item no
      <code>catalogo.json</code> troca a arte no app, sem APK novo. Fundo transparente em tudo:
      confira no claro e no escuro.</p>
-  <div class="acoes">
+  <nav class="filtros" id="filtros" aria-label="Filtrar por tipo"></nav><div class="acoes">
     <button id="tema" type="button">Ver no escuro</button>
     <a href="catalogo.json">catalogo.json</a>
     <a href="README.md">Como editar</a>
@@ -57,6 +57,8 @@ const SECOES = [
   ["moldura-conquista", "Molduras de conquista", "Centro transparente para a insígnia, ponta de pin embaixo."],
   ["insignia", "Insígnias", "Pin completo da conquista."],
 ];
+const filtros=document.getElementById("filtros");let filtro="todos";
+for(const [tipo,titulo] of [["todos","Todos"],...SECOES.map(s=>[s[0],s[1]])]){const b=document.createElement("button");b.type="button";b.textContent=titulo;b.dataset.tipo=tipo;b.setAttribute("aria-pressed",tipo==="todos");b.onclick=()=>{filtro=tipo;document.querySelectorAll("#filtros button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.tipo===tipo));document.querySelectorAll("[data-secao]").forEach(x=>x.hidden=filtro!=="todos"&&x.dataset.secao!==filtro)};filtros.appendChild(b)}
 const botao = document.getElementById("tema");
 botao.addEventListener("click", () => {
   const escuro = document.body.classList.toggle("escuro");
@@ -70,8 +72,8 @@ fetch("catalogo.json", { cache: "no-store" })
     for (const [tipo, titulo, descricao] of SECOES) {
       const itens = catalogo.itens.filter((i) => i.tipo === tipo);
       if (!itens.length) continue;
-      const h = document.createElement("h2"); h.textContent = titulo; main.appendChild(h);
-      const p = document.createElement("p"); p.className = "descricao"; p.textContent = descricao; main.appendChild(p);
+      const secao=document.createElement("section");secao.dataset.secao=tipo;main.appendChild(secao);const h = document.createElement("h2"); h.textContent = titulo; secao.appendChild(h);
+      const p = document.createElement("p"); p.className = "descricao"; p.textContent = descricao; secao.appendChild(p);
       const grade = document.createElement("div");
       grade.className = "grade" + (tipo === "banner" ? " larga" : "");
       for (const item of itens) {
@@ -97,7 +99,7 @@ fetch("catalogo.json", { cache: "no-store" })
         card.appendChild(nome); card.appendChild(meta);
         grade.appendChild(card);
       }
-      main.appendChild(grade);
+      secao.appendChild(grade);
     }
   })
   .catch((erro) => {
