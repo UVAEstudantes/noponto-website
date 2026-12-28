@@ -35,7 +35,7 @@ export function validarCatalogo(catalogo, lerArquivo) {
     const rotulo = item && typeof item.codigo === "string" ? item.codigo : "(sem codigo)";
     const falha = (msg) => erros.push(`${rotulo}: ${msg}`);
     if (!item || typeof item !== "object") { falha("item nao e objeto"); continue; }
-    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(item.codigo ?? "")) falha("codigo fora do padrao minusculo-com-hifen");
+    if (!/^[a-z][a-zA-Z0-9]*(-[a-zA-Z0-9]+)*$/.test(item.codigo ?? "")) falha("codigo fora do padrao letras-e-hifen");
     if (codigos.has(item.codigo)) falha("codigo duplicado");
     codigos.add(item.codigo);
     if (typeof item.nome !== "string" || !item.nome.trim()) falha("nome vazio");
