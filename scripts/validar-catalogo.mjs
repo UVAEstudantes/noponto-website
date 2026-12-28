@@ -5,7 +5,7 @@
 // entao catalogo quebrado nao publica.
 //
 // Regras que o app espera:
-// - codigo unico, estavel (e a chave do cache no aparelho; nao renomear);
+// - codigo unico, estavel (chave do cache; nao renomear; camelCase ok);
 // - link relativo em assets/<tipo>/ ou data URI WebP (catalogo v2);
 // - versao inteira >= 1: trocou o arquivo, suba a versao, senao o app
 //   continua com a copia em cache e o Pages pode servir a antiga;
@@ -35,7 +35,7 @@ export function validarCatalogo(catalogo, lerArquivo) {
     const rotulo = item && typeof item.codigo === "string" ? item.codigo : "(sem codigo)";
     const falha = (msg) => erros.push(`${rotulo}: ${msg}`);
     if (!item || typeof item !== "object") { falha("item nao e objeto"); continue; }
-    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(item.codigo ?? "")) falha("codigo fora do padrao minusculo-com-hifen");
+    if (!/^[a-z][a-zA-Z0-9]*(-[a-zA-Z0-9]+)*$/.test(item.codigo ?? "")) falha("codigo fora do padrao letras-e-hifen");
     if (codigos.has(item.codigo)) falha("codigo duplicado");
     codigos.add(item.codigo);
     if (typeof item.nome !== "string" || !item.nome.trim()) falha("nome vazio");
