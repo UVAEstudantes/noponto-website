@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Insígnia Verde no caminho">
+<title>Insígnia Verde no caminho</title>
+<defs><linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22C55E"/><stop offset="1" stop-color="#166534"/></linearGradient><linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123B5C"/><stop offset="1" stop-color="#0A2438"/></linearGradient></defs>
+<path d="M256 492 C256 492 84 330 84 196 a172 172 0 1 1 344 0 C428 330 256 492 256 492 Z" fill="url(#p)"/>
+<circle cx="256" cy="196" r="128" fill="url(#d)"/>
+<circle cx="256" cy="196" r="112" fill="none" stroke="#FFFFFF" stroke-opacity=".4" stroke-width="5" stroke-dasharray="3 14" stroke-linecap="round"/>
+<g transform="translate(256 200) scale(.8)"><path d="M-78 86 C-88 -40 10 -92 92 -92 C92 6 34 92 -78 86Z" fill="#4ADE80" stroke="#FFFFFF" stroke-width="8"/><path d="M-70 80 C-20 20 30 -30 84 -84" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/></g>
+<ellipse cx="196" cy="104" rx="72" ry="34" fill="#FFFFFF" opacity=".26" transform="rotate(-24 196 104)"/>
+</svg>

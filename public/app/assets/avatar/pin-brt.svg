@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Avatar BRT">
+<title>Avatar BRT</title>
+<defs><linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22C55E"/><stop offset="1" stop-color="#15803D"/></linearGradient><linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123B5C"/><stop offset="1" stop-color="#0A2438"/></linearGradient></defs>
+<path d="M256 492 C256 492 84 330 84 196 a172 172 0 1 1 344 0 C428 330 256 492 256 492 Z" fill="url(#p)"/>
+<path d="M256 492 C256 492 84 330 84 196 a172 172 0 1 1 344 0 C428 330 256 492 256 492 Z" fill="none" stroke="#0A2438" stroke-opacity=".18" stroke-width="6"/>
+<circle cx="256" cy="196" r="128" fill="url(#d)"/>
+<circle cx="256" cy="196" r="128" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="5"/>
+<g transform="translate(256 200) scale(.82)"><rect x="-78" y="-82" width="156" height="140" rx="26" fill="none" stroke="#FFFFFF" stroke-width="15"/><rect x="-58" y="-62" width="116" height="46" rx="10" fill="#FFFFFF"/><rect x="-78" y="-6" width="156" height="16" rx="8" fill="#FFC400"/><circle cx="-42" cy="34" r="13" fill="#FFC400"/><circle cx="42" cy="34" r="13" fill="#FFC400"/><rect x="-58" y="58" width="26" height="30" rx="8" fill="#FFFFFF"/><rect x="32" y="58" width="26" height="30" rx="8" fill="#FFFFFF"/></g>
+<ellipse cx="196" cy="104" rx="72" ry="34" fill="#FFFFFF" opacity=".28" transform="rotate(-24 196 104)"/>
+</svg>
